@@ -1,0 +1,1 @@
+"""ObulamuLink Django applications."""
