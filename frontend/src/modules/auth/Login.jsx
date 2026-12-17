@@ -1,19 +1,34 @@
 import React, { useEffect, useState } from 'react';
 import Landing from './Landing';
 import WorkspacePicker from './WorkspacePicker';
+import {
+  AboutPage, ContactPage, HowPage, PeoplePage, RoadmapPage, SafetyPage, WhyPage,
+} from './site/InfoPages';
 
-// Two distinct pages: the ObulamuLink landing page and the workspace chooser.
-// Hash routing keeps them shareable/refreshable without adding a router dependency.
-const currentPage = () => (window.location.hash === '#/workspaces' ? 'workspaces' : 'landing');
+// Shareable, refreshable pages without adding a router dependency.
+const PAGES = {
+  '#/': Landing,
+  '#/workspaces': WorkspacePicker,
+  '#/about': AboutPage,
+  '#/why': WhyPage,
+  '#/how-it-works': HowPage,
+  '#/people': PeoplePage,
+  '#/roadmap': RoadmapPage,
+  '#/safety': SafetyPage,
+  '#/contact': ContactPage,
+};
 
 export default function Login() {
-  const [page, setPage] = useState(currentPage);
+  // Store the hash string, not a component. Passing a component function to a
+  // state setter makes React treat it as an updater and call it as a function.
+  const [route, setRoute] = useState(() => window.location.hash);
 
   useEffect(() => {
-    const onHashChange = () => setPage(currentPage());
+    const onHashChange = () => setRoute(window.location.hash);
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  return page === 'workspaces' ? <WorkspacePicker /> : <Landing />;
+  const Page = PAGES[route] || Landing;
+  return <Page />;
 }

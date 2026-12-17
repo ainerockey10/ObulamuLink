@@ -36,18 +36,27 @@ export default function HeroSlider() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [captionVisible, setCaptionVisible] = useState(false);
+  const [tabVisible, setTabVisible] = useState(!document.hidden);
+
+  // Don't run animations or timers in tabs the user isn't looking at.
+  useEffect(() => {
+    const onVisibility = () => setTabVisible(!document.hidden);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
 
   useEffect(() => {
+    if (!tabVisible) return undefined;
     setCaptionVisible(false);
     const reveal = setTimeout(() => setCaptionVisible(true), OBSERVE_MS);
     return () => clearTimeout(reveal);
-  }, [index]);
+  }, [index, tabVisible]);
 
   useEffect(() => {
-    if (paused) return undefined;
+    if (paused || !tabVisible) return undefined;
     const advance = setTimeout(() => setIndex((i) => (i + 1) % slides.length), SLIDE_MS);
     return () => clearTimeout(advance);
-  }, [paused, index]);
+  }, [paused, index, tabVisible]);
 
   const go = (direction) => setIndex((i) => (i + direction + slides.length) % slides.length);
   const onKeyDown = (event) => {
@@ -59,23 +68,28 @@ export default function HeroSlider() {
 
   return (
     <section className="relative overflow-hidden" onKeyDown={onKeyDown}>
-      <div className="pointer-events-none absolute -right-32 -top-40 h-[520px] w-[520px] rounded-full bg-brand/40 blur-[120px]" />
-      <div className="pointer-events-none absolute -bottom-48 -left-32 h-[520px] w-[520px] rounded-full bg-care-green/20 blur-[130px]" />
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 85% 0%, rgba(8,127,140,0.42), transparent 55%), radial-gradient(circle at 0% 100%, rgba(21,150,106,0.18), transparent 55%)',
+        }}
+      />
       <div className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:24px_24px]" />
 
       <div className="relative mx-auto grid max-w-[1440px] gap-10 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-12 lg:px-12 lg:py-14">
         {/* LEFT — the words, with the slider captions and controls */}
         <div className="flex flex-col justify-center">
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/85 backdrop-blur-md">
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-label-sm font-bold uppercase tracking-[0.2em] text-white/85">
             <span className="h-1.5 w-1.5 rounded-full bg-[#F2B544]" />
             Uganda · Outpatient care
           </span>
 
-          <h1 className="mt-6 font-display text-[38px] font-extrabold leading-[1.08] tracking-tight sm:text-[48px] lg:text-[56px]">
-            Care that connects <span className="font-editorial font-normal italic text-[#F2B544]">every step</span> of the journey.
+          <h1 className="mt-6 font-display text-display-sm font-bold sm:text-display-md lg:text-display-lg">
+            Care that connects <span className="font-editorial italic text-[#F2B544]">every step</span> of the journey.
           </h1>
 
-          <p className="mt-5 max-w-lg text-[15px] leading-[1.7] text-white/75">
+          <p className="mt-5 max-w-lg text-body-lg text-white/75">
             A human-centred digital health platform for Uganda's outpatient care — from booking and triage to consultation, dispensing and transparent medicine prices.
           </p>
 
@@ -88,7 +102,7 @@ export default function HeroSlider() {
             </a>
             <a
               href="#care-in-action"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold backdrop-blur-md transition hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold transition hover:bg-white/20"
             >
               See care in action
             </a>
@@ -96,7 +110,7 @@ export default function HeroSlider() {
 
           <div className="mt-7 flex flex-wrap gap-2">
             {['Reliable before intelligent', 'Dignity first', 'Consent-led sharing'].map((tag) => (
-              <span key={tag} className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-semibold tracking-wide text-white/85 backdrop-blur">
+              <span key={tag} className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-label-sm font-semibold tracking-wide text-white/85">
                 {tag}
               </span>
             ))}
@@ -111,7 +125,7 @@ export default function HeroSlider() {
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous moment"
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/25"
+              className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/25"
             >
               <ChevronLeft size={17} />
             </button>
@@ -134,7 +148,7 @@ export default function HeroSlider() {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white/90 backdrop-blur-md transition hover:bg-white/25"
+              className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white/90 transition hover:bg-white/25"
             >
               {paused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
             </button>
@@ -142,11 +156,11 @@ export default function HeroSlider() {
               type="button"
               onClick={() => go(1)}
               aria-label="Next moment"
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/25"
+              className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/25"
             >
               <ChevronRight size={17} />
             </button>
-            <span className="ml-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white/45">Step {active.step} / 03</span>
+            <span className="ml-1 text-label-sm font-bold uppercase tracking-[0.18em] text-white/45">Step {active.step} / 03</span>
           </div>
         </div>
 
@@ -164,11 +178,37 @@ export default function HeroSlider() {
               <img
                 src={slide.image}
                 alt={slide.role}
-                className="max-h-full max-w-full object-contain"
+                className={classNames(
+                  'transition-transform duration-[9000ms] ease-out',
+                  slide.fit === 'cover' ? 'h-full w-full object-cover' : 'max-h-full max-w-full object-contain',
+                  i === index && slide.fit === 'cover' ? 'scale-105' : ''
+                )}
+                style={{ objectPosition: slide.focus || 'center' }}
                 draggable="false"
               />
             </div>
           ))}
+        </div>
+
+        {/* Caption travels from the words to the picture, arriving translucent */}
+        <div
+          aria-live="polite"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Moments from outpatient care"
+          className={classNames(
+            'absolute z-20 w-[min(380px,88vw)] rounded-xl px-5 py-3.5 shadow-[0_18px_45px_rgba(0,0,0,0.25)] transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]',
+            captionVisible
+              ? 'left-[5%] bottom-[6%] translate-y-0 opacity-100 border border-white/20 bg-white/[0.10] backdrop-blur-xl lg:left-[53%] lg:bottom-[12%]'
+              : 'pointer-events-none left-[5%] bottom-[44%] translate-y-6 opacity-0 border border-white/25 bg-white/[0.16] backdrop-blur-2xl lg:left-[7%] lg:bottom-[12%]'
+          )}
+        >
+          <span className="mb-1.5 block h-px w-8 bg-[#F2B544]/80" />
+          <p className="font-editorial text-title-sm italic text-[#F2B544]">{active.role}</p>
+          <h2 className="mt-1 font-display text-title-md font-bold text-white">
+            {active.title}
+          </h2>
+          <p className="mt-1.5 text-body-sm text-white/85">{active.body}</p>
         </div>
       </div>
     </section>

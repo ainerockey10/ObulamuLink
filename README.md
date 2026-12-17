@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173** for the ObulamuLink landing page. Its photos appear in a large frosted-glass slider. Click **Choose your workspace** in the top-right corner to open the separate role-selection page (`#/workspaces`), then pick a role to enter its workspace. No account or database is needed — the demo uses seeded sample data persisted in your browser's `localStorage`.
+Open **http://localhost:5173** for the ObulamuLink landing page. Its photos appear full-size beside the words, with a glass caption that slides across after a five-second pause. The site also has short pages explaining the project — **What we are building, Why it matters, How it works, Who it serves, Roadmap, Safety & privacy, Get involved** — linked from the navigation bar. Click **Choose your workspace** in the top-right corner to open the separate role-selection page (`#/workspaces`), then pick a role to enter its workspace. No account or database is needed — the demo uses seeded sample data persisted in your browser's `localStorage`.
 
 Production build:
 

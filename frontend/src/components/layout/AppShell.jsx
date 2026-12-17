@@ -78,20 +78,20 @@ export default function AppShell({ activeView, onNavigate, children }) {
             <Activity size={20} strokeWidth={2.4} />
           </span>
           <div className="min-w-0">
-            <p className="truncate text-[15px] font-extrabold tracking-tight text-ink">Obulamu<span className="text-brand">Link</span></p>
-            <p className="truncate text-[10px] font-medium uppercase tracking-wider text-muted">Outpatient care · MVP</p>
+            <p className="truncate font-display text-title-md font-bold text-ink">Obulamu<span className="text-brand">Link</span></p>
+            <p className="truncate text-label-sm uppercase tracking-wider text-muted">Outpatient care · MVP</p>
           </div>
           <button className="ml-auto text-muted lg:hidden" onClick={() => setMobileOpen(false)} aria-label="Close menu"><X size={18} /></button>
         </div>
 
         <nav className="thin-scroll flex-1 space-y-0.5 overflow-y-auto px-3 py-4">
-          <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-muted/80">Workspace</p>
+          <p className="px-3 pb-2 text-label-sm font-bold uppercase tracking-widest text-muted/80">Workspace</p>
           {items.map(({ key, label, icon: Icon }) => (
             <button
               key={key}
               onClick={() => go(key)}
               className={classNames(
-                'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition',
+                'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-label-lg transition',
                 activeView === key ? 'bg-mint text-brand-deep' : 'text-ink/80 hover:bg-canvas'
               )}
             >
@@ -104,10 +104,10 @@ export default function AppShell({ activeView, onNavigate, children }) {
 
         <div className="border-t border-line p-3">
           <div className="rounded-lg bg-canvas px-3 py-2.5">
-            <p className="text-[11px] font-semibold text-ink">{state.facility.name}</p>
-            <p className="mt-0.5 text-[10px] text-muted">{state.facility.department}</p>
+            <p className="text-label-md text-ink">{state.facility.name}</p>
+            <p className="mt-0.5 text-label-sm text-muted">{state.facility.department}</p>
           </div>
-          <p className="mt-3 px-1 text-[10px] text-muted">Phase 1 · Deterministic core<br />No AI in the critical path</p>
+          <p className="mt-3 px-1 text-label-sm text-muted">Phase 1 · Deterministic core<br />No AI in the critical path</p>
         </div>
       </aside>
 
@@ -119,19 +119,19 @@ export default function AppShell({ activeView, onNavigate, children }) {
           <button className="rounded-lg p-2 text-muted hover:bg-canvas lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
 
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-ink">{humanName(user?.role)} workspace</p>
-            <p className="truncate text-[11px] text-muted">{state.facility.name} · {state.facility.district}</p>
+            <p className="truncate font-display text-title-md text-ink">{humanName(user?.role)} workspace</p>
+            <p className="truncate text-body-sm text-muted">{state.facility.name} · {state.facility.district}</p>
           </div>
 
           <div className="hidden items-center gap-2 sm:flex">
             <span className={classNames(
-              'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold',
+              'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-label-md',
               state.online ? 'border-emerald-200 bg-emerald-50 text-care-green' : 'border-amber-300 bg-amber-50 text-amber-800'
             )}>
               {state.online ? <Wifi size={12} /> : <WifiOff size={12} />}
               {state.online ? 'Online' : 'Offline'}
             </span>
-            <span className="hidden text-[11px] text-muted md:inline">Last sync {formatTime(state.lastSync)}</span>
+            <span className="hidden text-body-sm text-muted md:inline">Last sync {formatTime(state.lastSync)}</span>
             <button
               onClick={() => dispatch({ type: 'SYNC_NOW' })}
               className="rounded-lg border border-line p-2 text-muted hover:bg-canvas hover:text-brand"
@@ -141,7 +141,7 @@ export default function AppShell({ activeView, onNavigate, children }) {
             </button>
             <button
               onClick={() => dispatch({ type: 'SET_ONLINE', payload: { online: !state.online } })}
-              className="hidden rounded-lg border border-line px-2.5 py-2 text-[11px] font-semibold text-muted hover:bg-canvas md:block"
+              className="hidden rounded-lg border border-line px-2.5 py-2 text-label-md text-muted hover:bg-canvas md:block"
               title="Toggle simulated connectivity (demo)"
             >
               {state.online ? 'Simulate outage' : 'Restore connection'}
@@ -152,20 +152,20 @@ export default function AppShell({ activeView, onNavigate, children }) {
             <button onClick={() => setUserOpen((v) => !v)} className="flex items-center gap-2 rounded-lg p-1 hover:bg-canvas">
               <Avatar name={user?.name || 'User'} size="sm" />
               <span className="hidden text-left sm:block">
-                <span className="block text-xs font-semibold text-ink">{user?.name}</span>
-                <span className="block text-[10px] text-muted">{user?.role}</span>
+                <span className="block text-title-sm text-ink">{user?.name}</span>
+                <span className="block text-label-sm text-muted">{user?.role}</span>
               </span>
               <ChevronDown size={14} className="text-muted" />
             </button>
             {userOpen && (
               <div className="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-line bg-surface p-1.5 shadow-card">
                 <div className="border-b border-line px-3 py-2">
-                  <p className="text-xs font-semibold text-ink">{user?.name}</p>
-                  <p className="text-[10px] text-muted">{user?.role} · {state.facility.code}</p>
+                  <p className="text-title-sm text-ink">{user?.name}</p>
+                  <p className="text-label-sm text-muted">{user?.role} · {state.facility.code}</p>
                 </div>
                 <button
                   onClick={() => dispatch({ type: 'LOGOUT' })}
-                  className="mt-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-emergency hover:bg-red-50"
+                  className="mt-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-label-lg text-emergency hover:bg-red-50"
                 >
                   <LogOut size={15} /> Sign out
                 </button>

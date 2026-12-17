@@ -32,8 +32,8 @@ export default function WorkspacePicker() {
           <a href="#/" className="flex items-center gap-3" aria-label="Back to ObulamuLink home">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white"><Activity size={20} /></span>
             <span>
-              <span className="block font-display text-base font-extrabold tracking-tight text-ink">Obulamu<span className="text-brand">Link</span></span>
-              <span className="block text-[10px] font-medium uppercase tracking-widest text-muted">Outpatient care · MVP</span>
+              <span className="block font-display text-base font-bold tracking-tight text-ink">Obulamu<span className="text-brand">Link</span></span>
+              <span className="block text-label-sm font-medium uppercase tracking-widest text-muted">Outpatient care · MVP</span>
             </span>
           </a>
           <a href="#/" className="inline-flex items-center gap-2 rounded-lg border border-line px-3.5 py-2 text-xs font-semibold text-muted transition hover:bg-mint hover:text-brand-deep">
@@ -44,10 +44,10 @@ export default function WorkspacePicker() {
 
       <main className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8 sm:py-16">
         <div className="mb-9 max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-mint px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-deep">
+          <span className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-mint px-3 py-1.5 text-label-sm font-bold uppercase tracking-[0.2em] text-brand-deep">
             <ShieldCheck size={13} /> Role-based access
           </span>
-          <h1 className="mt-4 font-display text-[30px] font-extrabold tracking-tight text-ink sm:text-[36px]">Choose your workspace</h1>
+          <h1 className="mt-4 font-display text-display-sm font-bold text-ink">Choose your workspace</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             Select a role to enter the demo. Navigation is role-aware — you only see the modules you are authorised to use.
           </p>
@@ -68,7 +68,7 @@ export default function WorkspacePicker() {
                       <p className="mt-1 text-xs leading-snug text-muted">{meta.description}</p>
                     </div>
                   </div>
-                  <p className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand group-hover:underline">
+                  <p className="mt-4 inline-flex items-center gap-1.5 text-label-md font-semibold text-brand group-hover:underline">
                     Enter workspace <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
                   </p>
                 </Card>
@@ -77,7 +77,7 @@ export default function WorkspacePicker() {
           })}
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-5 py-4 text-[11px] text-muted">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-5 py-4 text-label-md text-muted">
           <span className="flex items-center gap-2"><LockKeyhole size={14} /> Demo uses local sample data only — no real patient information.</span>
           <span className="flex items-center gap-2"><CalendarDays size={14} /> Build 0.1.0-mvp</span>
         </div>
